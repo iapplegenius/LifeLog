@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LifeLog · 2025年5月13日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --ink-light: #4a4540;
+    --ink-muted: #8a8480;
+    --paper: #f7f4ef;
+    --paper-warm: #f0ebe3;
+    --paper-card: #faf8f4;
+    --accent: #c0392b;
+    --accent-soft: #e8b4ad;
+    --gold: #b8922a;
+    --gold-light: #f0d89a;
+    --green: #2d6a4f;
+    --green-light: #b7e4c7;
+    --blue: #1d3557;
+    --blue-light: #a8c4e0;
+    --purple: #5c3d87;
+    --purple-light: #d4b8f0;
+    --border: #ddd8d0;
+    --shadow: rgba(26,24,20,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 0 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent, transparent 79px,
+      rgba(255,255,255,0.03) 79px, rgba(255,255,255,0.03) 80px
+    );
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+  }
+  .header-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .header-date {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 52px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .header-date span {
+    color: var(--accent);
+    font-weight: 300;
+  }
+  .header-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-top: 8px;
+    letter-spacing: 0.05em;
+  }
+  .header-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--paper);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── NAVIGATION TABS ── */
+  .tabs {
+    background: var(--paper-warm);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .tabs-inner {
+    max-width: 900px; margin: 0 auto; padding: 0 40px;
+    display: flex; gap: 0;
+  }
+  .tab {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 500; }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 40px 80px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── OVERVIEW SECTION ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .metric-card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .metric-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .metric-card.work::after { background: var(--blue); }
+  .metric-card.learn::after { background: var(--green); }
+  .metric-card.life::after { background: var(--gold); }
+  .metric-icon { font-size: 22px; margin-bottom: 10px; }
+  .metric-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .metric-desc { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
+
+  /* time distribution */
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .donut-row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+  }
+  .donut-wrap { flex-shrink: 0; }
+  svg.donut { display: block; }
+  .legend { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 12px; }
+  .legend-bar-wrap { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .legend-bar { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
+  .legend-name { font-size: 13px; width: 60px; color: var(--ink-light); }
+  .legend-time { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted); width: 48px; text-align: right; }
+
+  /* ai summary */
+  .ai-summary {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+    color: var(--gold-light);
+  }
+  .ai-text {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 300;
+    color: rgba(247,244,239,0.9);
+  }
+  .ai-text strong { color: var(--gold-light); font-weight: 600; }
+
+  /* ── TIMELINE SECTION ── */
+  .timeline { position: relative; padding-left: 80px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 52px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--border) 5%, var(--border) 95%, transparent);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 4px;
+    opacity: 0;
+    transform: translateX(-8px);
+    animation: fadeSlide 0.4s ease forwards;
+  }
+  @keyframes fadeSlide { to { opacity: 1; transform: none; } }
+
+  .tl-time {
+    position: absolute;
+    left: -80px;
+    top: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    width: 44px;
+    text-align: right;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -31px;
+    top: 14px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    border: 2px solid var(--paper-warm);
+  }
+  .tl-content {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+  }
+  .tl-content:hover { border-color: var(--ink-muted); }
+  .tl-header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .tl-type-tag {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .tag-web { background: #dbeafe; color: #1e40af; }
+  .tag-term { background: #d1fae5; color: #065f46; }
+  .tag-chat { background: #ede9fe; color: #5b21b6; }
+  .tag-video { background: #fff7ed; color: #9a3412; }
+
+  .tl-title { font-size: 13px; font-weight: 500; color: var(--ink); flex: 1; }
+  .tl-duration {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .tl-detail { font-size: 12px; color: var(--ink-light); }
+  .tl-url {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tl-group-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 16px 0 8px;
+  }
+
+  /* ── INSIGHTS SECTION ── */
+  .insights-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+  .insight-card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .insight-card h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--ink-light);
+  }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+  .keyword-tag {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    color: var(--ink-light);
+    transition: all 0.2s;
+  }
+  .keyword-tag.hot { background: var(--ink); color: var(--paper); border-color: var(--ink); font-size: 13px; }
+  .keyword-tag.med { background: var(--paper-warm); font-size: 12px; }
+
+  .obsidian-links { display: flex; flex-direction: column; gap: 8px; }
+  .obs-link {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--purple);
+    background: var(--purple-light);
+    padding: 6px 12px;
+    border-radius: 4px;
+  }
+  .obs-link::before { content: '[['; font-family: monospace; opacity: 0.6; }
+  .obs-link::after { content: ']]'; font-family: monospace; opacity: 0.6; }
+
+  .achievement-list { display: flex; flex-direction: column; gap: 10px; }
+  .achievement {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: var(--ink-light);
+  }
+  .ach-icon { font-size: 16px; flex-shrink: 0; }
+
+  /* Mood timeline */
+  .mood-chart {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .mood-chart h3 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 14px; font-weight: 600;
+    margin-bottom: 16px; color: var(--ink-light);
+  }
+  .mood-bars {
+    display: flex; align-items: flex-end; gap: 6px; height: 80px;
+  }
+  .mood-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .mood-bar {
+    width: 100%; border-radius: 3px 3px 0 0;
+    transition: height 0.6s ease;
+  }
+  .mood-time { font-size: 9px; font-family: 'JetBrains Mono', monospace; color: var(--ink-muted); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .overview-grid { grid-template-columns: 1fr 1fr; }
+    .donut-row { flex-direction: column; }
+    .insights-grid { grid-template-columns: 1fr; }
+    .header-stats { flex-wrap: wrap; gap: 20px; }
+    .main, .header-inner, .tabs-inner { padding-left: 20px; padding-right: 20px; }
+    .header-date { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-label">LifeLog Agent · Daily Report</div>
+    <div class="header-date">2025年<span>5月13日</span></div>
+    <div class="header-subtitle">Tuesday · 已活跃 11h 23min · 上次生成 23:52</div>
+    <div class="header-stats">
+      <div class="stat"><span class="stat-val">127</span><span class="stat-label">事件总数</span></div>
+      <div class="stat"><span class="stat-val">34</span><span class="stat-label">访问页面</span></div>
+      <div class="stat"><span class="stat-val">89</span><span class="stat-label">命令行操作</span></div>
+      <div class="stat"><span class="stat-val">2h12m</span><span class="stat-label">视频时长</span></div>
+      <div class="stat"><span class="stat-val">8.4</span><span class="stat-label">专注评分</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <div class="tab active" onclick="switchTab('overview', this)">概览</div>
+    <div class="tab" onclick="switchTab('timeline', this)">时间线</div>
+    <div class="tab" onclick="switchTab('insights', this)">洞察</div>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ── OVERVIEW ── -->
+  <div id="overview" class="section active">
+
+    <div class="overview-grid">
+      <div class="metric-card work">
+        <div class="metric-icon">💻</div>
+        <div class="metric-num">5h 20m</div>
+        <div class="metric-desc">工作开发时间</div>
+      </div>
+      <div class="metric-card learn">
+        <div class="metric-icon">📚</div>
+        <div class="metric-num">2h 48m</div>
+        <div class="metric-desc">学习阅读时间</div>
+      </div>
+      <div class="metric-card life">
+        <div class="metric-icon">🎬</div>
+        <div class="metric-num">2h 12m</div>
+        <div class="metric-desc">娱乐休闲时间</div>
+      </div>
+    </div>
+
+    <h2 class="section-title"><span class="dot"></span>今日时间分布</h2>
+    <div class="donut-row">
+      <div class="donut-wrap">
+        <svg class="donut" width="140" height="140" viewBox="0 0 140 140">
+          <!-- background circle -->
+          <circle cx="70" cy="70" r="54" fill="none" stroke="#e8e3dc" stroke-width="16"/>
+          <!-- work: 46% -->
+          <circle cx="70" cy="70" r="54" fill="none" stroke="#1d3557" stroke-width="16"
+            stroke-dasharray="155.5 183.5" stroke-dashoffset="0" stroke-linecap="round"
+            transform="rotate(-90 70 70)" style="transition:stroke-dasharray 1s ease"/>
+          <!-- learn: 24% -->
+          <circle cx="70" cy="70" r="54" fill="none" stroke="#2d6a4f" stroke-width="16"
+            stroke-dasharray="81.4 257.6" stroke-dashoffset="-155.5" stroke-linecap="round"
+            transform="rotate(-90 70 70)"/>
+          <!-- video: 19% -->
+          <circle cx="70" cy="70" r="54" fill="none" stroke="#b8922a" stroke-width="16"
+            stroke-dasharray="64.2 274.8" stroke-dashoffset="-236.9" stroke-linecap="round"
+            transform="rotate(-90 70 70)"/>
+          <!-- other: 11% -->
+          <circle cx="70" cy="70" r="54" fill="none" stroke="#c0392b" stroke-width="16"
+            stroke-dasharray="37.3 301.7" stroke-dashoffset="-301.1" stroke-linecap="round"
+            transform="rotate(-90 70 70)"/>
+          <text x="70" y="66" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="18" font-weight="600" fill="#1a1814">11h</text>
+          <text x="70" y="82" text-anchor="middle" font-family="'Noto Sans SC',sans-serif" font-size="10" fill="#8a8480">23m</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <div class="legend-item">
+          <span class="legend-name" style="color:#1d3557">开发工作</span>
+          <div class="legend-bar-wrap"><div class="legend-bar" style="width:46%;background:#1d3557"></div></div>
+          <span class="legend-time">5h 20m</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-name" style="color:#2d6a4f">学习阅读</span>
+          <div class="legend-bar-wrap"><div class="legend-bar" style="width:24%;background:#2d6a4f"></div></div>
+          <span class="legend-time">2h 48m</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-name" style="color:#b8922a">视频娱乐</span>
+          <div class="legend-bar-wrap"><div class="legend-bar" style="width:19%;background:#b8922a"></div></div>
+          <span class="legend-time">2h 12m</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-name" style="color:#c0392b">其他杂务</span>
+          <div class="legend-bar-wrap"><div class="legend-bar" style="width:11%;background:#c0392b"></div></div>
+          <span class="legend-time">1h 03m</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title"><span class="dot"></span>AI 今日摘要</h2>
+    <div class="ai-summary">
+      <div class="ai-badge">✦ Claude · 自动生成</div>
+      <p class="ai-text">
+        今天是一个<strong>高度专注的开发日</strong>。你的大部分精力集中在 <strong>LifeLog Agent</strong> 项目的架构设计上，在 GitHub 上阅读了多个 MCP 协议相关的仓库，在终端执行了 89 条命令，其中 73 条与 Python 项目构建相关。下午三点与 <strong>张三</strong> 的对话中确认了下周的上线计划。
+        晚间切换到学习模式，在 B 站观看了 2 小时余的 LangChain 教程，知识摄入质量较高。整体节奏前紧后松，<strong>专注评分 8.4</strong>，是近两周最高的一天。
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ── TIMELINE ── -->
+  <div id="timeline" class="section">
+    <div class="timeline" id="tl"></div>
+  </div>
+
+  <!-- ── INSIGHTS ── -->
+  <div id="insights" class="section">
+
+    <div class="mood-chart">
+      <h3>专注度曲线 (全天)</h3>
+      <div class="mood-bars" id="moodBars"></div>
+    </div>
+
+    <div class="insights-grid">
+      <div class="insight-card">
+        <h3>高频关键词</h3>
+        <div class="tag-cloud">
+          <span class="keyword-tag hot">Agent架构</span>
+          <span class="keyword-tag hot">LangChain</span>
+          <span class="keyword-tag med">Python</span>
+          <span class="keyword-tag med">MCP协议</span>
+          <span class="keyword-tag med">SQLite</span>
+          <span class="keyword-tag">FastAPI</span>
+          <span class="keyword-tag">Claude API</span>
+          <span class="keyword-tag">Obsidian</span>
+          <span class="keyword-tag">Chrome Extension</span>
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <h3>今日成就</h3>
+        <div class="achievement-list">
+          <div class="achievement"><span class="ach-icon">✅</span>完成 Agent 架构设计文档</div>
+          <div class="achievement"><span class="ach-icon">✅</span>Chrome 扩展原型跑通数据采集</div>
+          <div class="achievement"><span class="ach-icon">✅</span>确认项目上线时间节点</div>
+          <div class="achievement"><span class="ach-icon">📌</span>LangChain 多Agent协作（待续）</div>
+          <div class="achievement"><span class="ach-icon">📌</span>Obsidian 同步模块（待开发）</div>
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <h3>Obsidian 双链节点</h3>
+        <div class="obsidian-links">
+          <span class="obs-link">LifeLog Agent</span>
+          <span class="obs-link">LangChain</span>
+          <span class="obs-link">MCP 协议</span>
+          <span class="obs-link">张三</span>
+          <span class="obs-link">项目上线计划</span>
+        </div>
+      </div>
+
+      <div class="insight-card">
+        <h3>今日访问最久的网站</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px">
+            <span style="width:70px;color:var(--ink-muted)">github.com</span>
+            <div style="flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden">
+              <div style="width:78%;height:100%;background:#1d3557;border-radius:3px"></div>
+            </div>
+            <span style="font-family:monospace;font-size:11px;color:var(--ink-muted)">1h52m</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px">
+            <span style="width:70px;color:var(--ink-muted)">bilibili.com</span>
+            <div style="flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden">
+              <div style="width:55%;height:100%;background:#b8922a;border-radius:3px"></div>
+            </div>
+            <span style="font-family:monospace;font-size:11px;color:var(--ink-muted)">1h18m</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px">
+            <span style="width:70px;color:var(--ink-muted)">claude.ai</span>
+            <div style="flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden">
+              <div style="width:38%;height:100%;background:#2d6a4f;border-radius:3px"></div>
+            </div>
+            <span style="font-family:monospace;font-size:11px;color:var(--ink-muted)">54m</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12px">
+            <span style="width:70px;color:var(--ink-muted)">docs.python.org</span>
+            <div style="flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden">
+              <div style="width:24%;height:100%;background:#5c3d87;border-radius:3px"></div>
+            </div>
+            <span style="font-family:monospace;font-size:11px;color:var(--ink-muted)">32m</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  LIFELOG AGENT · AUTO-GENERATED AT 23:52 · ALL DATA LOCAL · NEVER UPLOADED
+</footer>
+
+<script>
+// Tab switching
+function switchTab(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+// Timeline data
+const tlData = [
+  { time:'08:32', type:'term', tag:'TERMINAL', title:'启动开发环境', detail:'cd ~/projects/lifelog-agent && source venv/bin/activate', duration:'—', color:'#2d6a4f' },
+  { time:'08:35', type:'web',  tag:'WEB',      title:'GitHub · anthropics/anthropic-sdk-python', detail:'查看 SDK 文档，关注 streaming API 用法', url:'github.com/anthropics/anthropic-sdk-python', duration:'18m', color:'#1d3557' },
+  { time:'08:54', type:'web',  tag:'WEB',      title:'GitHub · langchain-ai/langchain', detail:'研究 multi-agent 协作模式', url:'github.com/langchain-ai/langchain', duration:'34m', color:'#1d3557' },
+  { time:'09:30', type:'term', tag:'TERMINAL', title:'pip install langchain anthropic', detail:'安装依赖包，成功退出 (0)', duration:'2m', color:'#2d6a4f' },
+  { time:'10:12', type:'term', tag:'TERMINAL', title:'python agent/collector.py --test', detail:'运行数据采集测试，捕获 12 条模拟事件', duration:'5m', color:'#2d6a4f' },
+  { time:'10:45', type:'chat', tag:'CHAT',     title:'张三 · 微信', detail:'讨论 LifeLog 项目上线排期，确认下周一 demo 演示', duration:'12m', color:'#5c3d87' },
+  { time:'11:20', type:'web',  tag:'WEB',      title:'docs.anthropic.com · Claude API', detail:'查看 Tool Use 与 JSON mode 文档', url:'docs.anthropic.com', duration:'28m', color:'#1d3557' },
+  { time:'12:30', type:'term', tag:'TERMINAL', title:'git commit -m "feat: add timeline builder"', detail:'提交功能代码，工作目录 ~/projects/lifelog-agent', duration:'—', color:'#2d6a4f' },
+  { time:'14:15', type:'web',  tag:'WEB',      title:'claude.ai · 对话', detail:'讨论 Agent 架构设计与 token 用量估算', url:'claude.ai', duration:'54m', color:'#1d3557' },
+  { time:'19:30', type:'video',tag:'VIDEO',    title:'BiliBili · LangChain 教程 EP.4', detail:'多 Agent 工作流设计，观看进度 100%', duration:'48m', color:'#b8922a' },
+  { time:'20:20', type:'video',tag:'VIDEO',    title:'BiliBili · LangChain 教程 EP.5', detail:'Memory & State Management，观看进度 87%', duration:'44m', color:'#b8922a' },
+  { time:'21:30', type:'term', tag:'TERMINAL', title:'python -m pytest tests/', detail:'运行测试套件，22/24 通过，2 个失败', duration:'3m', color:'#2d6a4f' },
+  { time:'22:10', type:'web',  tag:'WEB',      title:'Stack Overflow · Python async/await', detail:'解决异步采集器的竞态问题', url:'stackoverflow.com', duration:'15m', color:'#1d3557' },
+];
+
+const tl = document.getElementById('tl');
+tlData.forEach((item, i) => {
+  const d = document.createElement('div');
+  d.className = 'tl-item';
+  d.style.animationDelay = `${i * 40}ms`;
+  d.innerHTML = `
+    <span class="tl-time">${item.time}</span>
+    <span class="tl-dot" style="background:${item.color}"></span>
+    <div class="tl-content">
+      <div class="tl-header">
+        <span class="tl-type-tag tag-${item.type}">${item.tag}</span>
+        <span class="tl-title">${item.title}</span>
+        <span class="tl-duration">${item.duration}</span>
+      </div>
+      <div class="tl-detail">${item.detail}</div>
+      ${item.url ? `<div class="tl-url">${item.url}</div>` : ''}
+    </div>`;
+  tl.appendChild(d);
+});
+
+// Mood bars
+const moods = [
+  {t:'08',v:55,c:'#a8c4e0'},{t:'09',v:70,c:'#1d3557'},{t:'10',v:82,c:'#1d3557'},
+  {t:'11',v:88,c:'#1d3557'},{t:'12',v:75,c:'#2d6a4f'},{t:'13',v:60,c:'#b8922a'},
+  {t:'14',v:90,c:'#1d3557'},{t:'15',v:85,c:'#1d3557'},{t:'16',v:78,c:'#2d6a4f'},
+  {t:'17',v:65,c:'#b8922a'},{t:'18',v:50,c:'#b8922a'},{t:'19',v:72,c:'#b8922a'},
+  {t:'20',v:80,c:'#b8922a'},{t:'21',v:70,c:'#2d6a4f'},{t:'22',v:62,c:'#2d6a4f'},
+  {t:'23',v:45,c:'#8a8480'}
+];
+const mb = document.getElementById('moodBars');
+moods.forEach(m => {
+  mb.innerHTML += `<div class="mood-col">
+    <div class="mood-bar" style="height:${m.v * 0.7}px;background:${m.c}"></div>
+    <span class="mood-time">${m.t}</span>
+  </div>`;
+});
+</script>
+</body>
+</html>

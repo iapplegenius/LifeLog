@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeLog - 2026年5月13日 数字日记</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: #1a1a1a; padding: 2rem; }
+    .container { max-width: 900px; margin: auto; background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    h1 { font-size: 2.2rem; margin-bottom: 0.3rem; }
+    .date { color: #666; font-size: 1.1rem; margin-bottom: 2rem; }
+    .summary-cards { display: flex; gap: 1.5rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .card { background: #f8faff; border-radius: 16px; padding: 1.2rem 1.8rem; flex: 1; min-width: 150px; border: 1px solid #eef2f9; }
+    .card .number { font-size: 2.4rem; font-weight: 700; color: #2b5bff; }
+    .card .label { font-size: 0.9rem; color: #555; margin-top: 0.2rem; }
+    .timeline { border-left: 3px solid #dce3f0; padding-left: 2rem; margin-top: 1.5rem; }
+    .event { margin-bottom: 2rem; position: relative; }
+    .event::before { content: ''; position: absolute; left: -2.5rem; top: 0.5rem; width: 12px; height: 12px; background: #2b5bff; border-radius: 50%; border: 2px solid white; box-shadow: 0 0 0 3px #dce3f0; }
+    .event-time { font-size: 0.9rem; color: #888; margin-bottom: 0.4rem; }
+    .event-title { font-weight: 600; font-size: 1.1rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem; }
+    .badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+    .badge-web { background: #e0f0ff; color: #0066cc; }
+    .badge-chat { background: #e9f5e9; color: #2d7a2d; }
+    .badge-terminal { background: #1e1e1e; color: #d4d4d4; }
+    .badge-video { background: #fff0e6; color: #cc5500; }
+    .event-desc { color: #444; line-height: 1.5; }
+    .domain { color: #888; font-weight: 400; }
+    hr { margin: 2rem 0; border: none; border-top: 1px solid #eee; }
+    .footer { text-align: center; color: #aaa; font-size: 0.85rem; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📘 数字日记</h1>
+    <div class="date">2026年5月13日 星期三</div>
+
+    <div class="summary-cards">
+      <div class="card"><div class="number">42</div><div class="label">网页访问</div></div>
+      <div class="card"><div class="number">8</div><div class="label">对话交互</div></div>
+      <div class="card"><div class="number">2h 15m</div><div class="label">视频观看</div></div>
+      <div class="card"><div class="number">33</div><div class="label">终端命令</div></div>
+    </div>
+
+    <h2>📋 活动时间线</h2>
+    <div class="timeline">
+
+      <div class="event">
+        <div class="event-time">08:30 - 09:45 (1h 15m)</div>
+        <div class="event-title"><span class="badge badge-web">web</span> 深度学习论文阅读与笔记</div>
+        <div class="event-desc">
+          主要浏览了 arxiv.org 和 paperswithcode.com，阅读了3篇关于多模态Agent的最新论文，并在 Notion 中做了摘记。<br>
+          <span class="domain">arxiv.org · paperswithcode.com · notion.so</span>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-time">10:00 - 10:45 (45m)</div>
+        <div class="event-title"><span class="badge badge-chat">chat</span> 与张团队讨论架构方案</div>
+        <div class="event-desc">
+          在飞书与李四、王五讨论 LifeLog Agent 的多Agent协作架构，确认使用消息队列解耦采集和分析模块。决定下周一前完成原型。
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-time">11:00 - 12:30 (1h 30m)</div>
+        <div class="event-title"><span class="badge badge-terminal">terminal</span> 搭建项目骨架与采集器原型</div>
+        <div class="event-desc">
+          在 ~/projects/lifelog 下完成项目初始化，使用 Python 编写浏览器历史采集和 shell 监听模块，共执行 22 条命令，主要涉及 git, python, pip, code。
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-time">14:00 - 15:20 (1h 20m)</div>
+        <div class="event-title"><span class="badge badge-video">video</span> 观看 LLM Agent 技术分享</div>
+        <div class="event-desc">
+          在 Bilibili 观看《从零构建个人AI Agent》系列第3-4集，内容涉及工具调用和长短期记忆设计。做了截图笔记。
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="event-time">16:00 - 17:50 (1h 50m)</div>
+        <div class="event-title"><span class="badge badge-web">web</span> 编写项目文档与申请材料</div>
+        <div class="event-desc">
+          在 Typora 和 GitHub 上编写 LifeLog 的计划书、Demo HTML，并整理框架逻辑图。期间查阅了多个大模型API文档。
+        </div>
+      </div>
+
+    </div>
+
+    <hr>
+    <h2>🏷️ 今日标签</h2>
+    <p>
+      <span class="badge badge-web">#多模态</span>
+      <span class="badge badge-web">#Agent架构</span>
+      <span class="badge badge-chat">#团队协作</span>
+      <span class="badge badge-terminal">#Python</span>
+      <span class="badge badge-video">#LLM</span>
+      <span class="badge badge-web">#知识管理</span>
+    </p>
+
+    <div class="footer">
+      Generated by LifeLog Agent · 数据已同步至 Obsidian
+    </div>
+  </div>
+</body>
+</html>
